@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meridian Tours Cluj — Agenție de Turism</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700;800;900&family=Open+Sans:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;1,400&display=swap');
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg:       #06101f;
+      --surface:  #0d1e36;
+      --surface2: #112440;
+      --accent:   #00b4d8;
+      --accent2:  #0077b6;
+      --gold:     #f4d03f;
+      --text:     #e8f4fd;
+      --muted:    #8aafc8;
+      --white:    #ffffff;
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Open Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── DEMO BANNER ── */
+    #demo-banner {
+      background: linear-gradient(135deg, #1e3a5f, #2563eb);
+      color: white;
+      text-align: center;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-family: sans-serif;
+      position: sticky;
+      top: 0;
+      z-index: 99999;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 40px;
+      left: 0;
+      right: 0;
+      z-index: 9000;
+      padding: 20px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.4s ease;
+    }
+    nav.scrolled {
+      background: rgba(6, 16, 31, 0.97);
+      backdrop-filter: blur(12px);
+      padding: 14px 60px;
+      box-shadow: 0 2px 30px rgba(0,0,0,0.4);
+      top: 40px;
+    }
+    .nav-logo {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 800;
+      font-size: 1.6rem;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta {
+      background: var(--accent);
+      color: var(--bg) !important;
+      padding: 10px 24px;
+      border-radius: 30px;
+      font-weight: 700 !important;
+      transition: background 0.2s, transform 0.2s !important;
+    }
+    .nav-cta:hover { background: #48cae4 !important; transform: translateY(-2px); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(6,16,31,0.3) 0%, rgba(6,16,31,0.75) 100%),
+        linear-gradient(135deg, #0a2847 0%, #0077b6 35%, #00b4d8 60%, #023e8a 100%);
+      animation: heroShift 12s ease infinite alternate;
+    }
+    @keyframes heroShift {
+      0%   { filter: hue-rotate(0deg) brightness(1); }
+      50%  { filter: hue-rotate(15deg) brightness(1.08); }
+      100% { filter: hue-rotate(-10deg) brightness(0.95); }
+    }
+    .hero-particles {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(0,180,216,0.15);
+      animation: float linear infinite;
+    }
+    @keyframes float {
+      0%   { transform: translateY(110vh) scale(0); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 0.6; }
+      100% { transform: translateY(-20vh) scale(1.4); opacity: 0; }
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 20px;
+      max-width: 860px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(0,180,216,0.2);
+      border: 1px solid rgba(0,180,216,0.5);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 8px 20px;
+      border-radius: 30px;
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.3s forwards;
+    }
+    .hero-title {
+      font-family: 'Raleway', sans-serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--white);
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.6s forwards;
+    }
+    .hero-title .highlight {
+      color: var(--accent);
+      display: block;
+    }
+    .hero-sub {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.78);
+      line-height: 1.7;
+      margin-bottom: 44px;
+      font-weight: 300;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.9s forwards;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.8s 1.1s forwards;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg);
+      padding: 16px 40px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      transition: all 0.3s;
+      box-shadow: 0 8px 30px rgba(0,180,216,0.4);
+    }
+    .btn-primary:hover { background: #48cae4; transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,180,216,0.5); }
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,0.5);
+      color: var(--white);
+      padding: 14px 38px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-3px); }
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+    .scroll-arrow { width: 20px; height: 20px; border-right: 2px solid rgba(255,255,255,0.5); border-bottom: 2px solid rgba(255,255,255,0.5); transform: rotate(45deg); }
+    @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+    @keyframes fadeUp { from { opacity:0; transform: translateY(30px); } to { opacity:1; transform: translateY(0); } }
+
+    /* ── STATS ── */
+    #stats {
+      background: var(--surface);
+      padding: 60px 60px;
+      border-top: 1px solid rgba(0,180,216,0.1);
+      border-bottom: 1px solid rgba(0,180,216,0.1);
+    }
+    .stats-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+      text-align: center;
+    }
+    .stat-item {}
+    .stat-num {
+      font-family: 'Raleway', sans-serif;
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--accent);
+      display: block;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .stat-label {
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 100px 60px; }
+    .section-tag {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Raleway', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .section-title .accent { color: var(--accent); }
+    .section-desc {
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.8;
+      max-width: 620px;
+    }
+    .section-header { margin-bottom: 64px; }
+    .section-header.center { text-align: center; }
+    .section-header.center .section-desc { margin: 0 auto; }
+
+    /* ── DESTINATII ── */
+    #destinatii { background: var(--bg); }
+    .dest-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .dest-card {
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .dest-card:hover { transform: translateY(-8px); }
+    .dest-img {
+      height: 280px;
+      position: relative;
+      overflow: hidden;
+    }
+    .dest-card:nth-child(1) .dest-img { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    .dest-card:nth-child(2) .dest-img { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+    .dest-card:nth-child(3) .dest-img { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+    .dest-card:nth-child(4) .dest-img { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+    .dest-card:nth-child(5) .dest-img { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+    .dest-card:nth-child(6) .dest-img { background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%); }
+    .dest-photo-label {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(0,0,0,0.5);
+      color: rgba(255,255,255,0.8);
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 20px;
+      backdrop-filter: blur(4px);
+    }
+    .dest-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(6,16,31,0.95) 0%, rgba(6,16,31,0.1) 60%);
+    }
+    .dest-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 24px 20px;
+    }
+    .dest-country {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .dest-name {
+      font-family: 'Raleway', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+    .dest-price {
+      font-size: 0.85rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .dest-card.featured { grid-column: span 2; }
+    .dest-card.featured .dest-img { height: 340px; }
+
+    /* ── PACHETE ── */
+    #pachete { background: var(--surface); }
+    .tabs-nav {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 10px 28px;
+      border: 2px solid rgba(0,180,216,0.3);
+      background: transparent;
+      color: var(--muted);
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: 'Open Sans', sans-serif;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--bg);
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .pachet-card {
+      background: var(--surface2);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(0,180,216,0.1);
+      transition: all 0.3s;
+    }
+    .pachet-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0,180,216,0.4);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    .pachet-img {
+      height: 200px;
+      position: relative;
+      overflow: hidden;
+    }
+    .pac1 { background: linear-gradient(135deg, #0052d4, #4364f7, #6fb1fc); }
+    .pac2 { background: linear-gradient(135deg, #11998e, #38ef7d); }
+    .pac3 { background: linear-gradient(135deg, #fc4a1a, #f7b733); }
+    .pac4 { background: linear-gradient(135deg, #8e2de2, #4a00e0); }
+    .pac5 { background: linear-gradient(135deg, #f7971e, #ffd200); }
+    .pac6 { background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460); }
+    .pac7 { background: linear-gradient(135deg, #00b4db, #0083b0); }
+    .pac8 { background: linear-gradient(135deg, #dd5e89, #f7bb97); }
+    .pac9 { background: linear-gradient(135deg, #2ecc71, #3498db); }
+    .pachet-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: var(--gold);
+      color: #1a1a00;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .pachet-body { padding: 20px; }
+    .pachet-dest {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .pachet-name {
+      font-family: 'Raleway', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .pachet-desc { color: var(--muted); font-size: 0.88rem; line-height: 1.6; margin-bottom: 16px; }
+    .pachet-meta {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .pachet-meta span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .pachet-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .pachet-pret {
+      display: flex;
+      flex-direction: column;
+    }
+    .pachet-pret .de-la { font-size: 0.72rem; color: var(--muted); }
+    .pachet-pret .pret-val {
+      font-family: 'Raleway', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+    .pachet-pret .per-pers { font-size: 0.7rem; color: var(--muted); }
+    .btn-card {
+      background: var(--accent);
+      color: var(--bg);
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-decoration: none;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .btn-card:hover { background: #48cae4; transform: translateY(-2px); }
+
+    /* ── SERVICII ── */
+    #servicii { background: var(--bg); }
+    .servicii-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .serv-card {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 36px 28px;
+      border: 1px solid rgba(0,180,216,0.1);
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .serv-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+    .serv-card:hover::before { transform: scaleX(1); }
+    .serv-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0,180,216,0.3);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    .serv-icon {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      display: block;
+    }
+    .serv-title {
+      font-family: 'Raleway', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+    .serv-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.7; }
+
+    /* ── DE CE NOI ── */
+    #de-ce-noi {
+      background: var(--surface);
+      position: relative;
+      overflow: hidden;
+    }
+    .dece-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .dece-visual {
+      position: relative;
+      height: 520px;
+    }
+    .dece-blob {
+      position: absolute;
+      inset: 0;
+      border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+      background: linear-gradient(135deg, #0077b6, #00b4d8);
+      animation: blobMorph 8s ease infinite alternate;
+      opacity: 0.15;
+    }
+    @keyframes blobMorph {
+      0%   { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+      50%  { border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%; }
+      100% { border-radius: 50% 50% 30% 70% / 40% 60% 40% 60%; }
+    }
+    .dece-main-img {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      right: 80px;
+      bottom: 80px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #023e8a, #0077b6, #00b4d8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+    }
+    .dece-card-float {
+      position: absolute;
+      background: var(--surface2);
+      border-radius: 14px;
+      padding: 16px 20px;
+      border: 1px solid rgba(0,180,216,0.2);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    }
+    .float1 { bottom: 0; right: 0; width: 200px; }
+    .float1 .fl-num {
+      font-family: 'Raleway', sans-serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--accent);
+    }
+    .float1 .fl-label { font-size: 0.78rem; color: var(--muted); }
+    .float2 { top: 30px; right: 10px; width: 180px; }
+    .float2 .fl-badge { font-size: 0.75rem; font-weight: 700; color: var(--gold); }
+    .float2 .fl-txt { font-size: 0.82rem; color: var(--text); margin-top: 4px; }
+    .dece-text {}
+    .dece-list { list-style: none; display: flex; flex-direction: column; gap: 24px; margin-top: 40px; }
+    .dece-item {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+    .dece-ico {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(0,180,216,0.12);
+      border: 1px solid rgba(0,180,216,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .dece-item-title { font-weight: 700; color: var(--white); margin-bottom: 4px; font-size: 0.95rem; }
+    .dece-item-desc { color: var(--muted); font-size: 0.85rem; line-height: 1.6; }
+
+    /* ── ECHIPA ── */
+    #echipa { background: var(--bg); }
+    .echipa-grid {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    .agent-card {
+      background: var(--surface);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(0,180,216,0.1);
+      text-align: center;
+      transition: all 0.3s;
+    }
+    .agent-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+      border-color: rgba(0,180,216,0.35);
+    }
+    .agent-photo {
+      height: 220px;
+      position: relative;
+      overflow: hidden;
+    }
+    .agent-card:nth-child(1) .agent-photo { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+    .agent-card:nth-child(2) .agent-photo { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    .agent-card:nth-child(3) .agent-photo { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+    .agent-avatar {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+    }
+    .agent-border-anim {
+      position: absolute;
+      inset: 0;
+      border: 3px solid transparent;
+      border-radius: 0;
+      transition: all 0.5s;
+      background:
+        linear-gradient(var(--surface), var(--surface)) padding-box,
+        linear-gradient(90deg, var(--accent), var(--accent2), var(--accent)) border-box;
+      opacity: 0;
+    }
+    .agent-card:hover .agent-border-anim { opacity: 1; }
+    .agent-body { padding: 24px 20px; }
+    .agent-name {
+      font-family: 'Raleway', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+    .agent-role { color: var(--accent); font-size: 0.82rem; font-weight: 600; margin-bottom: 12px; }
+    .agent-exp { color: var(--muted); font-size: 0.82rem; margin-bottom: 16px; line-height: 1.5; }
+    .agent-spec {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+    }
+    .spec-tag {
+      background: rgba(0,180,216,0.1);
+      border: 1px solid rgba(0,180,216,0.2);
+      color: var(--accent);
+      font-size: 0.7rem;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    /* ── RECENZII ── */
+    #recenzii { background: var(--surface); }
+    .rec-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .rec-card {
+      background: var(--surface2);
+      border-radius: 16px;
+      padding: 32px 28px;
+      border: 1px solid rgba(0,180,216,0.1);
+      transition: all 0.3s;
+      position: relative;
+    }
+    .rec-card::before {
+      content: '"';
+      position: absolute;
+      top: 16px;
+      right: 24px;
+      font-size: 5rem;
+      font-family: 'Playfair Display', serif;
+      color: rgba(0,180,216,0.1);
+      line-height: 1;
+    }
+    .rec-card:hover { transform: translateY(-5px); border-color: rgba(0,180,216,0.25); }
+    .rec-stars { color: var(--gold); font-size: 1.1rem; margin-bottom: 16px; letter-spacing: 2px; }
+    .rec-text { color: var(--text); font-size: 0.92rem; line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+    .rec-author { display: flex; align-items: center; gap: 12px; }
+    .rec-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .av1 { background: linear-gradient(135deg, #667eea, #764ba2); }
+    .av2 { background: linear-gradient(135deg, #f093fb, #f5576c); }
+    .av3 { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+    .rec-name { font-weight: 700; color: var(--white); font-size: 0.9rem; }
+    .rec-dest { color: var(--muted); font-size: 0.78rem; }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--bg); }
+    .contact-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .contact-info { }
+    .contact-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 28px;
+    }
+    .contact-ico {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(0,180,216,0.12);
+      border: 1px solid rgba(0,180,216,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .contact-item-title { font-weight: 700; color: var(--white); margin-bottom: 4px; font-size: 0.9rem; }
+    .contact-item-val { color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
+    .program-table { margin-top: 36px; }
+    .program-table h4 { font-family: 'Raleway', sans-serif; font-weight: 700; color: var(--white); margin-bottom: 16px; font-size: 1rem; }
+    .prog-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.88rem; }
+    .prog-row:last-child { border-bottom: none; }
+    .prog-day { color: var(--muted); }
+    .prog-ora { color: var(--text); font-weight: 600; }
+    .prog-ora.closed { color: #ef4444; }
+    .map-wrap { border-radius: 16px; overflow: hidden; border: 1px solid rgba(0,180,216,0.15); }
+    .map-wrap iframe { display: block; }
+
+    /* ── FORM ── */
+    #rezervare { background: var(--surface); }
+    .form-container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+    .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+    .form-group label { font-size: 0.85rem; font-weight: 600; color: var(--text); letter-spacing: 0.5px; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: var(--surface2);
+      border: 1px solid rgba(0,180,216,0.2);
+      border-radius: 10px;
+      padding: 14px 18px;
+      color: var(--text);
+      font-family: 'Open Sans', sans-serif;
+      font-size: 0.9rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+      width: 100%;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0,180,216,0.1);
+    }
+    .form-group select option { background: var(--surface2); }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-submit {
+      display: block;
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: 'Open Sans', sans-serif;
+      letter-spacing: 0.5px;
+      transition: all 0.3s;
+      box-shadow: 0 8px 30px rgba(0,180,216,0.3);
+    }
+    .form-submit:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(0,180,216,0.4); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #04090f;
+      border-top: 1px solid rgba(0,180,216,0.1);
+      padding: 60px 60px 30px;
+    }
+    .footer-grid {
+      max-width: 1100px;
+      margin: 0 auto 48px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 40px;
+    }
+    .footer-brand .nav-logo { display: block; margin-bottom: 16px; font-size: 1.5rem; }
+    .footer-desc { color: var(--muted); font-size: 0.87rem; line-height: 1.7; margin-bottom: 20px; }
+    .footer-social { display: flex; gap: 12px; }
+    .social-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(0,180,216,0.1);
+      border: 1px solid rgba(0,180,216,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .social-btn:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-3px); }
+    .footer-col h5 {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 20px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a { color: var(--muted); font-size: 0.87rem; text-decoration: none; transition: color 0.2s; }
+    .footer-col ul li a:hover { color: var(--accent); }
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-copy { color: var(--muted); font-size: 0.8rem; }
+    .footer-legal { display: flex; gap: 24px; }
+    .footer-legal a { color: var(--muted); font-size: 0.8rem; text-decoration: none; transition: color 0.2s; }
+    .footer-legal a:hover { color: var(--accent); }
+
+    /* ── REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      nav, nav.scrolled { padding: 16px 30px; }
+      section { padding: 80px 30px; }
+      #stats { padding: 50px 30px; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .dest-grid { grid-template-columns: repeat(2, 1fr); }
+      .dest-card.featured { grid-column: span 1; }
+      .dece-grid { grid-template-columns: 1fr; }
+      .dece-visual { display: none; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+      .dest-grid { grid-template-columns: 1fr; }
+      .tab-content.active { grid-template-columns: 1fr; }
+      .servicii-grid { grid-template-columns: 1fr; }
+      .echipa-grid { grid-template-columns: 1fr; }
+      .rec-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── DEMO BANNER ── -->
+<style>
+  @media (max-width: 600px) {
+    #demo-banner { padding: 8px 10px !important; font-size: 13px !important; }
+    #demo-banner .hide-on-mobile { display: none !important; }
+    #nav { top: 34px !important; }
+  }
+</style>
+<div id="demo-banner" style="
+  background: linear-gradient(135deg, #1e3a5f, #2563eb);
+  color: white;
+  text-align: center;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-family: sans-serif;
+  position: sticky;
+  top: 0;
+  z-index: 99999;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+">
+  🌐 <strong>Site demo</strong>
+  <span class="hide-on-mobile"> — Acesta este un exemplu de cum ar putea arăta site-ul afacerii dvs. &nbsp;|&nbsp; <span style="opacity:0.85;">Design personalizat · Livrat în 3-5 zile · Prețuri accesibile</span></span>
+</div>
+
+<!-- ── NAV ── -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">Meridian<span>Tours</span></a>
+  <ul class="nav-links">
+    <li><a href="#destinatii">Destinații</a></li>
+    <li><a href="#pachete">Pachete</a></li>
+    <li><a href="#servicii">Servicii</a></li>
+    <li><a href="#echipa">Echipă</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#rezervare" class="nav-cta">Rezervă acum</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-particles" id="particles"></div>
+  <div class="hero-content">
+    <span class="hero-badge">✈️ Agenție de turism — Cluj-Napoca din 2011</span>
+    <h1 class="hero-title">
+      Descoperă lumea
+      <span class="highlight">cu Meridian Tours</span>
+    </h1>
+    <p class="hero-sub">
+      Pachete de vacanță premium, city break-uri europene și circuite exotice.<br>
+      Planificăm fiecare detaliu — tu te bucuri de călătorie.
+    </p>
+    <div class="hero-btns">
+      <a href="#pachete" class="btn-primary">Vezi pachete →</a>
+      <a href="#rezervare" class="btn-outline">Consultanță gratuită</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="scroll-arrow"></div>Scroll</div>
+</section>
+
+<!-- ── STATS ── -->
+<div id="stats">
+  <div class="stats-grid">
+    <div class="stat-item reveal">
+      <span class="stat-num" data-count="4800">0</span>
+      <span class="stat-label">Clienți mulțumiți</span>
+    </div>
+    <div class="stat-item reveal">
+      <span class="stat-num" data-count="68">0</span>
+      <span class="stat-label">Destinații active</span>
+    </div>
+    <div class="stat-item reveal">
+      <span class="stat-num" data-count="13">0</span>
+      <span class="stat-label">Ani de experiență</span>
+    </div>
+    <div class="stat-item reveal">
+      <span class="stat-num" data-count="98">0</span>
+      <span class="stat-label">% rată satisfacție</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── DESTINATII ── -->
+<section id="destinatii">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-header reveal">
+      <span class="section-tag">✈️ Destinații populare</span>
+      <h2 class="section-title">Unde vrei să <span class="accent">zbori?</span></h2>
+      <p class="section-desc">Cele mai cerute destinații din portofoliul nostru — de la escapade europene la aventuri exotice.</p>
+    </div>
+    <div class="dest-grid">
+      <div class="dest-card featured reveal">
+        <div class="dest-img">
+          <span class="dest-photo-label">📷 Peisaj Santorini</span>
+        </div>
+        <div class="dest-overlay"></div>
+        <div class="dest-info">
+          <div class="dest-country">🇬🇷 Grecia</div>
+          <div class="dest-name">Santorini &amp; Mykonos</div>
+          <div class="dest-price">De la 620 EUR / persoană · 7 nopți</div>
+        </div>
+      </div>
+      <div class="dest-card reveal">
+        <div class="dest-img">
+          <span class="dest-photo-label">📷 Colosseum Roma</span>
+        </div>
+        <div class="dest-overlay"></div>
+        <div class="dest-info">
+          <div class="dest-country">🇮🇹 Italia</div>
+          <div class="dest-name">Roma &amp; Vatican</div>
+          <div class="dest-price">De la 380 EUR / persoană · 4 nopți</div>
+        </div>
+      </div>
+      <div class="dest-card reveal">
+        <div class="dest-img">
+          <span class="dest-photo-label">📷 Praga by Night</span>
+        </div>
+        <div class="dest-overlay"></div>
+        <div class="dest-info">
+          <div class="dest-country">🇨🇿 Cehia</div>
+          <div class="dest-name">Praga City Break</div>
+          <div class="dest-price">De la 290 EUR / persoană · 3 nopți</div>
+        </div>
+      </div>
+      <div class="dest-card reveal">
+        <div class="dest-img">
+          <span class="dest-photo-label">📷 Maldive Beach</span>
+        </div>
+        <div class="dest-overlay"></div>
+        <div class="dest-info">
+          <div class="dest-country">🌴 Maldive</div>
+          <div class="dest-name">Maldive — Overwater Bungalow</div>
+          <div class="dest-price">De la 2.400 EUR / persoană · 10 nopți</div>
+        </div>
+      </div>
+      <div class="dest-card reveal">
+        <div class="dest-img">
+          <span class="dest-photo-label">📷 Dubrovnik Coastline</span>
+        </div>
+        <div class="dest-overlay"></div>
+        <div class="dest-info">
+          <div class="dest-country">🇭🇷 Croația</div>
+          <div class="dest-name">Dubrovnik &amp; Insulele</div>
+          <div class="dest-price">De la 490 EUR / persoană · 6 nopți</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PACHETE ── -->
+<section id="pachete">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-header reveal">
+      <span class="section-tag">🏷️ Oferte speciale</span>
+      <h2 class="section-title">Pachete de <span class="accent">vacanță</span></h2>
+      <p class="section-desc">Toate prețurile includ zbor tur-retur din Cluj sau București, cazare și transferuri.</p>
+    </div>
+    <div class="tabs-nav reveal">
+      <button class="tab-btn active" data-tab="city">City Break</button>
+      <button class="tab-btn" data-tab="sejur">Sejururi</button>
+      <button class="tab-btn" data-tab="circuit">Circuite</button>
+    </div>
+
+    <div class="tab-content active" id="tab-city">
+      <div class="pachet-card reveal">
+        <div class="pachet-img pac1">
+          <span class="pachet-badge">⚡ Top vânzare</span>
+        </div>
+        <div class="pachet-body">
+          <div class="pachet-dest">🇦🇹 Austria</div>
+          <div class="pachet-name">Viena — City Break</div>
+          <div class="pachet-desc">3 nopți la hotel 4★ în centrul Vienei, zbor inclus, mic dejun.</div>
+          <div class="pachet-meta">
+            <span>📅 3 nopți</span>
+            <span>✈️ Zbor inclus</span>
+            <span>🍳 Mic dejun</span>
+          </div>
+          <div class="pachet-footer">
+            <div class="pachet-pret">
+              <span class="de-la">De la</span>
+              <span class="pret-val">420 EUR</span>
+              <span class="per-pers">/ persoană</span>
+            </div>
+            <a href="#rezervare" class="btn-card">Rezervă</a>
+          </div>
+        </div>
+      </div>
+      <div class="pachet-card reveal">
+        <div class="pachet-img pac2"></div>
+        <div class="pachet-body">
+          <div class="pachet-dest">🇵🇹 Portugalia</div>
+          <div class="pachet-name">Lisabona &amp; Sintra</div>
+          <div class="pachet-desc">4 nopți în Lisabona, excursie inclusă la Sintra și Cascais.</div>
+          <div class="pachet-meta">
+            <span>📅 4 nopți</span>
+            <span>✈️ Zbor inclus</span>
+            <span>🚌 Transfer</span>
+          </div>
+          <div class="pachet-footer">
+            <div class="pachet-pret">
+              <span class="de-la">De la</span>
+              <span class="pret-val">510 EUR</span>
+              <span class="per-pers">/ persoană</span>
+            </div>
+            <a href="#rezervare" class="btn-card">Rezervă</a>
+          </div>
+        </div>
+      </div>
+      <div class="pachet-card reveal">
+        <div class="pachet-img pac3">
+          <span class="pachet-badge">🔥 Ofertă lunii</span>
+        </div>
+        <div class="pachet-body">
+          <div class="pachet-dest">🇳🇱 Olanda</div>
+          <div class="pachet-name">Amsterdam City Break</div>
+          <div class="pachet-desc">3 nopți, tur cu barca pe canale inclus, bilete muzee.</div>
+          <div class="pachet-meta">
+            <span>📅 3 nopți</span>
+            <span>✈️ Zbor inclus</span>
+            <span>🚢 Tur canal</span>
+          </div>
+          <div class="pachet-footer">
+            <div class="pachet-pret">
+              <span class="de-la">De la</span>
+              <span class="pret-val">395 EUR</span>
+              <span class="per-pers">/ persoană</span>
+            </div>
+            <a href="#rezervare" class="btn-card">Rezervă</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-sejur">
+      <div class="pachet-card reveal">
+        <div class="pachet-img pac4">
+          <span class="pachet-badge">⭐ All Inclusive</span>
+        </div>
+        <div class="pachet-body">
+          <div class="pachet-dest">🇹🇷 Turcia</div>
+          <div class="pachet-name">Antalya All Inclusive</div>
+          <div class="pachet-desc">7 nopți hotel 5★ all inclusive, zbor charter din Cluj.</div>
+          <div class="pachet-meta">
+            <span>📅 7 nopți</span>
+            <span>✈️ Charter CLJ</span>
+            <span>🍽️ All Inc.</span>
+          </div>
+          <div class="pachet-footer">
+            <div class="pachet-pret">
+              <span class="de-la">De la</span>
+              <span class="pret-val">680 EUR</span>
+              <span class="per-pers">/ persoană</span>
+            </div>
+            <a href="#rezervare" class="btn-card">Rezervă</a>
+          </div>
+        </div>
+      </div>
+      <div class="pachet-card reveal">
+        <div class="pachet-img pac5"></div>
+        <div class="pachet-body">
+          <div class="pachet-dest">🇬🇷 Grecia</div>
+          <div class="pachet-name">Creta — Plaje Paradisiace</div>
+          <div class="pachet-desc">7 nopți pensiune completă, excursie la Knossos inclusă.</div>
+          <div class="pachet-meta">
+            <span>📅 7 nopți</span>
+            <span>✈️ Zbor inclus</span>
+            <span>🏖️ Plajă</span>
+          </div>
+          <div class="pachet-footer">
+            <div class="pachet-pret">
+              <span class="de-la">De la</span>
+              <span class="pret-val">750 EUR</span>
+              <span class="per-pers">/ persoană</span>
+            </div>
+            <a href="#rezervare" class="btn-card">Rezervă</a>
+          </div>
+        </div>
+      </div>
+      <div class="pachet-card reveal">
+        <div class="pachet-img pac6">
+          <span class="pachet-badge">🌙 Exotic</span>
+        </div>
+        <div class="pachet-body">
+          <div class="pachet-dest">🇲🇻 Maldive</div>
+          <div class="pachet-name">Maldive — Relaxare Totală</div>
+          <div class="pachet-desc">10 nopți overwater bungalow, pensiune completă, snorkeling.</div>
+          <div class="pachet-meta">
+            <span>📅 10 nopți</span>
+            <span>✈️ Zbor inclus</span>
+            <span>🤿 Snorkeling</span>
+          </div>
+          <div class="pachet-footer">
+            <div class="pachet-pret">
+              <span class="de-la">De la</span>
+              <span class="pret-val">2.400 EUR</span>
+              <span class="per-pers">/ persoană</span>
+            </div>
+            <a href="#rezervare" class="btn-card">Rezervă</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-circuit">
+      <div class="pachet-card reveal">
+        <div class="pachet-img pac7">
+          <span class="pachet-badge">🗺️ Ghid inclus</span>
+        </div>
+        <div class="pachet-body">
+          <div class="pachet-dest">🇮🇹 Italia</div>
+          <div class="pachet-name">Circuit Italia Clasică</div>
+          <div class="pachet-desc">Roma, Florența, Veneția — 8 zile cu ghid român, autocar confortabil.</div>
+          <div class="pachet-meta">
+            <span>📅 8 zile</span>
+            <span>🚌 Autocar</span>
+            <span>👤 Ghid RO</span>
+          </div>
+          <div class="pachet-footer">
+            <div class="pachet-pret">
+              <span class="de-la">De la</span>
+              <span class="pret-val">890 EUR</span>
+              <span class="per-pers">/ persoană</span>
+            </div>
+            <a href="#rezervare" class="btn-card">Rezervă</a>
+          </div>
+        </div>
+      </div>
+      <div class="pachet-card reveal">
+        <div class="pachet-img pac8"></div>
+        <div class="pachet-body">
+          <div class="pachet-dest">🇯🇵 Japonia</div>
+          <div class="pachet-name">Circuit Japonia — Tradiție &amp; Modern</div>
+          <div class="pachet-desc">Tokyo, Kyoto, Nara, Osaka — 12 zile, ghid specializat Asia.</div>
+          <div class="pachet-meta">
+            <span>📅 12 zile</span>
+            <span>✈️ Zbor inclus</span>
+            <span>🏯 5 orașe</span>
+          </div>
+          <div class="pachet-footer">
+            <div class="pachet-pret">
+              <span class="de-la">De la</span>
+              <span class="pret-val">2.850 EUR</span>
+              <span class="per-pers">/ persoană</span>
+            </div>
+            <a href="#rezervare" class="btn-card">Rezervă</a>
+          </div>
+        </div>
+      </div>
+      <div class="pachet-card reveal">
+        <div class="pachet-img pac9">
+          <span class="pachet-badge">🌍 Aventură</span>
+        </div>
+        <div class="pachet-body">
+          <div class="pachet-dest">🇲🇦 Maroc</div>
+          <div class="pachet-name">Circuit Maroc — Deșert &amp; Medine</div>
+          <div class="pachet-desc">Marrakech, Fes, Merzouga — 9 zile, noaptea în cort în Sahara.</div>
+          <div class="pachet-meta">
+            <span>📅 9 zile</span>
+            <span>✈️ Zbor inclus</span>
+            <span>🏕️ Camping Sahara</span>
+          </div>
+          <div class="pachet-footer">
+            <div class="pachet-pret">
+              <span class="de-la">De la</span>
+              <span class="pret-val">1.280 EUR</span>
+              <span class="per-pers">/ persoană</span>
+            </div>
+            <a href="#rezervare" class="btn-card">Rezervă</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICII ── -->
+<section id="servicii">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-header center reveal">
+      <span class="section-tag">🛎️ Serviciile noastre</span>
+      <h2 class="section-title">Tot ce ai nevoie <span class="accent">pentru vacanța perfectă</span></h2>
+      <p class="section-desc">De la bilete de avion și cazare până la vize și asigurări de călătorie — ne ocupăm de tot.</p>
+    </div>
+    <div class="servicii-grid">
+      <div class="serv-card reveal">
+        <span class="serv-icon">✈️</span>
+        <div class="serv-title">Bilete de Avion</div>
+        <div class="serv-desc">Căutăm cele mai bune tarife pe toate companiile aeriene. Bilete low-cost și business class, zboruri directe și cu escală.</div>
+      </div>
+      <div class="serv-card reveal">
+        <span class="serv-icon">🏨</span>
+        <div class="serv-title">Cazare &amp; Hoteluri</div>
+        <div class="serv-desc">Parteneriate cu peste 200 de hoteluri verificate în toată lumea. De la hosteluri prietenoase la resorturi de lux.</div>
+      </div>
+      <div class="serv-card reveal">
+        <span class="serv-icon">🚗</span>
+        <div class="serv-title">Transfer &amp; Transport</div>
+        <div class="serv-desc">Transferuri aeroport, închirieri auto, autocare de lux pentru circuite de grup și taxiuri private.</div>
+      </div>
+      <div class="serv-card reveal">
+        <span class="serv-icon">🛂</span>
+        <div class="serv-title">Vize &amp; Acte</div>
+        <div class="serv-desc">Asistență completă pentru obținerea vizelor. Pregătim dosarul, urmărim statutul și vă informăm la fiecare pas.</div>
+      </div>
+      <div class="serv-card reveal">
+        <span class="serv-icon">🛡️</span>
+        <div class="serv-title">Asigurări Călătorie</div>
+        <div class="serv-desc">Asigurări medicale și de stornare cu acoperire globală. Pleci liniștit, noi acoperim imprevizibilul.</div>
+      </div>
+      <div class="serv-card reveal">
+        <span class="serv-icon">🗺️</span>
+        <div class="serv-title">Programe Personalizate</div>
+        <div class="serv-desc">Itinerarii create de la zero după preferințele tale: buget, durată, interese. Luna de miere, team building sau aventură solo.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DE CE NOI ── -->
+<section id="de-ce-noi">
+  <div class="dece-grid" style="max-width:1100px;margin:0 auto;">
+    <div class="dece-visual">
+      <div class="dece-blob"></div>
+      <div class="dece-main-img">🌍</div>
+      <div class="dece-card-float float1">
+        <div class="fl-num">4.9 ★</div>
+        <div class="fl-label">Rating mediu clienți</div>
+      </div>
+      <div class="dece-card-float float2">
+        <div class="fl-badge">✅ IATA Acreditat</div>
+        <div class="fl-txt">Agenție licențiată ANPC și partener IATA</div>
+      </div>
+    </div>
+    <div class="dece-text">
+      <div class="section-header reveal">
+        <span class="section-tag">💎 De ce Meridian Tours?</span>
+        <h2 class="section-title">13 ani de vacanțe <span class="accent">de neuitat</span></h2>
+        <p class="section-desc">Nu suntem un motor de căutare. Suntem consultanți de turism care știu fiecare destinație din portofolio și se asigură că pleci pregătit.</p>
+      </div>
+      <ul class="dece-list">
+        <li class="dece-item reveal">
+          <div class="dece-ico">🔍</div>
+          <div>
+            <div class="dece-item-title">Consultanță personalizată gratuită</div>
+            <div class="dece-item-desc">Vii la noi cu un vis, pleci cu un itinerariu complet. Fiecare client primește atenție individuală și recomandări bazate pe experiența noastră directă.</div>
+          </div>
+        </li>
+        <li class="dece-item reveal">
+          <div class="dece-ico">💰</div>
+          <div>
+            <div class="dece-item-title">Cel mai bun preț garantat</div>
+            <div class="dece-item-desc">Găsești mai ieftin în 48h? Îți returnăm diferența. Lucrăm cu contracte directe cu hotelurile și companiile aeriene.</div>
+          </div>
+        </li>
+        <li class="dece-item reveal">
+          <div class="dece-ico">🆘</div>
+          <div>
+            <div class="dece-item-title">Asistență 24/7 în vacanță</div>
+            <div class="dece-item-desc">Zbor anulat? Problemă la hotel? Suntem disponibili non-stop pe WhatsApp pentru clienții aflați în vacanță. Nu ești niciodată singur.</div>
+          </div>
+        </li>
+        <li class="dece-item reveal">
+          <div class="dece-ico">📃</div>
+          <div>
+            <div class="dece-item-title">Transparență totală</div>
+            <div class="dece-item-desc">Fără costuri ascunse. Prețul oferit include tot ce am discutat. Contract clar, politică de stornare explicată înainte de plată.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ── ECHIPA ── -->
+<section id="echipa">
+  <div style="max-width:1000px;margin:0 auto;">
+    <div class="section-header center reveal">
+      <span class="section-tag">👥 Echipa noastră</span>
+      <h2 class="section-title">Oameni care <span class="accent">iubesc călătoriile</span></h2>
+      <p class="section-desc">Fiecare consultant din echipa noastră a vizitat personal destinațiile pe care le recomandă.</p>
+    </div>
+    <div class="echipa-grid">
+      <div class="agent-card reveal">
+        <div class="agent-photo">
+          <div class="agent-avatar">👩</div>
+          <div class="agent-border-anim"></div>
+        </div>
+        <div class="agent-body">
+          <div class="agent-name">Andreea Florescu</div>
+          <div class="agent-role">Manager &amp; Fondator</div>
+          <div class="agent-exp">15 ani în turism, a vizitat 47 de țări. Specializată în destinații exotice și luna de miere.</div>
+          <div class="agent-spec">
+            <span class="spec-tag">Asia</span>
+            <span class="spec-tag">Maldive</span>
+            <span class="spec-tag">Luxury</span>
+          </div>
+        </div>
+      </div>
+      <div class="agent-card reveal">
+        <div class="agent-photo">
+          <div class="agent-avatar">👨</div>
+          <div class="agent-border-anim"></div>
+        </div>
+        <div class="agent-body">
+          <div class="agent-name">Radu Văcăreanu</div>
+          <div class="agent-role">Consultant Senior Turism</div>
+          <div class="agent-exp">9 ani experiență, specialist în circuite Europa și City Break-uri. A testat personal 120 de hoteluri.</div>
+          <div class="agent-spec">
+            <span class="spec-tag">Europa</span>
+            <span class="spec-tag">Circuite</span>
+            <span class="spec-tag">City Break</span>
+          </div>
+        </div>
+      </div>
+      <div class="agent-card reveal">
+        <div class="agent-photo">
+          <div class="agent-avatar">👩‍💼</div>
+          <div class="agent-border-anim"></div>
+        </div>
+        <div class="agent-body">
+          <div class="agent-name">Ioana Moldovan</div>
+          <div class="agent-role">Specialist Vize &amp; Documente</div>
+          <div class="agent-exp">6 ani în obținerea vizelor, 100% rată de succes în 2024. Expert proceduri SUA, Canada, Japonia, Australia.</div>
+          <div class="agent-spec">
+            <span class="spec-tag">Vize SUA</span>
+            <span class="spec-tag">Schengen</span>
+            <span class="spec-tag">Documente</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── RECENZII ── -->
+<section id="recenzii">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-header center reveal">
+      <span class="section-tag">⭐ Recenzii clienți</span>
+      <h2 class="section-title">Ce spun <span class="accent">călătorii noștri</span></h2>
+    </div>
+    <div class="rec-grid">
+      <div class="rec-card reveal">
+        <div class="rec-stars">★★★★★</div>
+        <div class="rec-text">"Am organizat luna de miere în Maldive prin Meridian Tours și totul a fost perfect. Andreea ne-a ajutat să alegem exact hotelul potrivit, transferul privat cu barca a fost de vis. Cel mai bun sejur din viața mea."</div>
+        <div class="rec-author">
+          <div class="rec-avatar av1">👩</div>
+          <div>
+            <div class="rec-name">Cristina Dumitru</div>
+            <div class="rec-dest">Luna de miere — Maldive</div>
+          </div>
+        </div>
+      </div>
+      <div class="rec-card reveal">
+        <div class="rec-stars">★★★★★</div>
+        <div class="rec-text">"Circuit Italia cu autocarul — 8 zile prin Roma, Florența și Veneția. Ghidul român a fost excepțional, știa fiecare detaliu. Am economisit aproape 300 EUR față de ce găsisem online. Recomand cu căldură!"</div>
+        <div class="rec-author">
+          <div class="rec-avatar av2">👨</div>
+          <div>
+            <div class="rec-name">Mihai Ionescu</div>
+            <div class="rec-dest">Circuit Italia Clasică</div>
+          </div>
+        </div>
+      </div>
+      <div class="rec-card reveal">
+        <div class="rec-stars">★★★★★</div>
+        <div class="rec-text">"Zborurile ni s-au anulat la Amsterdam și Radu de la Meridian Tours ne-a rezolvat totul în 2 ore — zboruri noi, taxi la aeroport și un hotel de upgrade. Asta înseamnă să ai o agenție adevărată în spate."</div>
+        <div class="rec-author">
+          <div class="rec-avatar av3">👩‍💼</div>
+          <div>
+            <div class="rec-name">Elena Popa</div>
+            <div class="rec-dest">City Break Amsterdam</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── REZERVARE ── -->
+<section id="rezervare">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-header center reveal">
+      <span class="section-tag">📋 Cerere de ofertă</span>
+      <h2 class="section-title">Spune-ne unde vrei <span class="accent">să mergi</span></h2>
+      <p class="section-desc">Completează formularul și te contactăm în maxim 2 ore cu o ofertă personalizată.</p>
+    </div>
+    <div class="form-container reveal">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nume și prenume</label>
+          <input type="text" placeholder="Ex: Ion Popescu" />
+        </div>
+        <div class="form-group">
+          <label>Telefon</label>
+          <input type="tel" placeholder="Ex: 0742 XXX XXX" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="email@exemplu.ro" />
+        </div>
+        <div class="form-group">
+          <label>Destinație dorită</label>
+          <input type="text" placeholder="Ex: Grecia, Japonia, Maldive..." />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Tip vacanță</label>
+          <select>
+            <option value="">Selectează tipul</option>
+            <option>City Break (3-5 zile)</option>
+            <option>Sejur (7-14 zile)</option>
+            <option>Circuit organizat</option>
+            <option>Luna de miere</option>
+            <option>Vacanță familie</option>
+            <option>Trip personalizat</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Număr persoane</label>
+          <select>
+            <option>1 persoană</option>
+            <option>2 persoane</option>
+            <option>3-4 persoane</option>
+            <option>5-8 persoane</option>
+            <option>Grup mai mare</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Detalii suplimentare (buget estimativ, date preferate, cerințe speciale)</label>
+        <textarea placeholder="Ex: Buget aprox. 1000 EUR/persoană, preferăm hotel 4★ cu piscină, zbor din Cluj în iulie..."></textarea>
+      </div>
+      <button type="submit" class="form-submit">Trimite cererea — te contactăm în 2 ore 🚀</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-header reveal">
+      <span class="section-tag">📍 Găsești-ne la</span>
+      <h2 class="section-title">Vino la birou sau <span class="accent">sună-ne</span></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item reveal">
+          <div class="contact-ico">📍</div>
+          <div>
+            <div class="contact-item-title">Adresă</div>
+            <div class="contact-item-val">Str. Memorandumului 18, Cluj-Napoca<br>Etaj 1, Biroul 4 · 400114</div>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="contact-ico">📞</div>
+          <div>
+            <div class="contact-item-title">Telefon</div>
+            <div class="contact-item-val">+40 742 318 456<br>+40 264 112 874 (fix)</div>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="contact-ico">📧</div>
+          <div>
+            <div class="contact-item-title">Email</div>
+            <div class="contact-item-val">contact@meridian-tours.ro<br>rezervari@meridian-tours.ro</div>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="contact-ico">💬</div>
+          <div>
+            <div class="contact-item-title">WhatsApp &amp; Social</div>
+            <div class="contact-item-val">+40 742 318 456 (WhatsApp)<br>@MeridianToursCluj</div>
+          </div>
+        </div>
+        <div class="program-table reveal">
+          <h4>Program de lucru</h4>
+          <div class="prog-row"><span class="prog-day">Luni — Vineri</span><span class="prog-ora">09:00 — 18:30</span></div>
+          <div class="prog-row"><span class="prog-day">Sâmbătă</span><span class="prog-ora">10:00 — 14:00</span></div>
+          <div class="prog-row"><span class="prog-day">Duminică</span><span class="prog-ora closed">Închis</span></div>
+        </div>
+      </div>
+      <div class="map-wrap reveal">
+        <iframe
+          src="https://www.google.com/maps?q=46.7712,23.6236&z=15&output=embed"
+          width="100%" height="480" style="border:0;border-radius:16px;"
+          allowfullscreen="" loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#hero" class="nav-logo">Meridian<span style="color:var(--accent)">Tours</span></a>
+      <p class="footer-desc">Agenție de turism licențiată din Cluj-Napoca, specializată în pachete de vacanță premium, circuite organizate și turism personalizat. Din 2011, trimitem clienți fericiți în toată lumea.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn">📘</a>
+        <a href="#" class="social-btn">📸</a>
+        <a href="#" class="social-btn">💬</a>
+        <a href="#" class="social-btn">▶️</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Destinații</h5>
+      <ul>
+        <li><a href="#destinatii">Grecia &amp; Insulele</a></li>
+        <li><a href="#destinatii">Italia &amp; Croația</a></li>
+        <li><a href="#destinatii">Turcia All Inclusive</a></li>
+        <li><a href="#destinatii">Maldive &amp; Exotic</a></li>
+        <li><a href="#destinatii">City Break Europa</a></li>
+        <li><a href="#destinatii">Japonia &amp; Asia</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Servicii</h5>
+      <ul>
+        <li><a href="#servicii">Bilete de avion</a></li>
+        <li><a href="#servicii">Cazare &amp; Hoteluri</a></li>
+        <li><a href="#servicii">Vize &amp; Documente</a></li>
+        <li><a href="#servicii">Asigurări Călătorie</a></li>
+        <li><a href="#servicii">Transfer &amp; Auto</a></li>
+        <li><a href="#rezervare">Cerere de ofertă</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Companie</h5>
+      <ul>
+        <li><a href="#de-ce-noi">Despre noi</a></li>
+        <li><a href="#echipa">Echipa noastră</a></li>
+        <li><a href="#recenzii">Recenzii clienți</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#">Termeni și condiții</a></li>
+        <li><a href="#">Politică GDPR</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2024 Meridian Tours Cluj SRL · Licență turism nr. 1247/2011 · CUI: RO28456712</span>
+    <div class="footer-legal">
+      <a href="#">Termeni</a>
+      <a href="#">Confidențialitate</a>
+      <a href="#">ANPC</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── NAV SCROLL ──
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // ── PARTICLES ──
+  (function() {
+    const container = document.getElementById('particles');
+    for (let i = 0; i < 18; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = Math.random() * 60 + 20;
+      p.style.cssText = `
+        width: ${size}px; height: ${size}px;
+        left: ${Math.random() * 100}%;
+        animation-duration: ${Math.random() * 15 + 10}s;
+        animation-delay: ${Math.random() * 10}s;
+      `;
+      container.appendChild(p);
+    }
+  })();
+
+  // ── TABS ──
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      this.classList.add('active');
+      const tab = this.dataset.tab;
+      document.getElementById('tab-' + tab).classList.add('active');
+    });
+  });
+
+  // ── SCROLL REVEAL ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ── COUNT UP ──
+  const countObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.dataset.count);
+        const suffix = target >= 100 && !el.parentElement.querySelector('.stat-label').textContent.includes('%') ? '+' : (el.parentElement.querySelector('.stat-label').textContent.includes('%') ? '%' : '+');
+        let current = 0;
+        const step = target / 60;
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) {
+            current = target;
+            clearInterval(timer);
+          }
+          el.textContent = Math.floor(current) + suffix;
+        }, 25);
+        countObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-count]').forEach(el => countObserver.observe(el));
+
+  // ── FORM SUBMIT ──
+  document.querySelector('.form-submit').addEventListener('click', function(e) {
+    e.preventDefault();
+    this.textContent = '✅ Cerere trimisă! Te contactăm în curând.';
+    this.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+    setTimeout(() => {
+      this.textContent = 'Trimite cererea — te contactăm în 2 ore 🚀';
+      this.style.background = '';
+    }, 4000);
+  });
+</script>
+
+</body>
+</html>
